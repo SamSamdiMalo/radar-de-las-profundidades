@@ -5,6 +5,7 @@
 #include <math.h>
 using namespace std;
 
+int entidades_fuera = 0;
 void capturar_esenciales(float &xr, float &yr, int &ent, int &turn, int &r) {
   cin >> xr >> yr;
   cin >> ent;
@@ -25,15 +26,15 @@ void reiniciar_valores_de_entidad(float &xe, float &ye, int &oi, float &ei) {
 }
 
 bool en_rango(float xr, float yr, float xe, float ye, int r) {
-  if (pow((xe - xr),2) - pow((ye - yr),2)  == pow(r, 2)) {
+  if (pow((xe + xr),2) - pow((ye + yr),2)  <= pow(r, 2)) {
     return true;
   } else {
     return false;
   }
 }
 
-int mover_entidad(int oi, float ei, int turn, float &xe, float &ye) {
-  int mov =  pow((ei * turn), 2) / 2;
+float mover_entidad(int oi, float ei, int turn, float &xe, float &ye) {
+  float mov =  (ei * turn) / sqrt(2);
   switch (oi) {
     case 1:
       ye = (turn * ei) + ye;
@@ -127,7 +128,6 @@ string orientacion_de_movimiento(int oi){
 
 
 int radar(float xr, float yr, int ent, int turn, int r, int count) {
-  int entidades_fuera = 0;
   if (count > ent) {
    if (entidades_fuera == ent) {
      cout << "Profundidades limpias.";
