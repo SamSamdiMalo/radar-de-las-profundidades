@@ -237,6 +237,7 @@ void ejec() {
   float aux_x = 0;
   float aux_y = 0;
   capturar_esenciales(xr, yr, ent, turn, r);
+  leer_entidades(ent_actual, ent, x1, y1, x2, y2, x3, y3, x4, y4);
   trackeo_turnos(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, reporte, ite, ori_mov, ori_radar, xr, yr, r, ent, mia1, mia2, mia3, mia4, aux_x, aux_y);
   cout << reporte << endl;
   return;
