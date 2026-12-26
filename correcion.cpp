@@ -129,71 +129,115 @@ string orientacion_de_movimiento(int oi){
 }
 
 
-bool sim_turn(int indice , float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, int oi, float ei, int turn, string &ori_mov, string &ori_radar, float xr, float yr, int r) {
+int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int &oi, float &ei, int turn, string &ori_mov, string &ori_radar, float xr, float yr, int r, bool &mia1, bool &mia2, bool &mia3, bool &mia4, float &aux_x, float &aux_y) {
   if (indice == 1) {
+    if (!en_rango(xr, yr, x1, y1, r)) mia1 = true;
+    if (mia1) return 0;
     cin >> oi >> ei;
-    float aux_x = x1;
-    float aux_y = y1;
+    aux_x = x1;
+    aux_y = y1;
     mover_entidad(oi, ei, x1, y1);
     if (!en_rango(xr, yr, x1, y1, r)) {
-      x1 = aux_x;
-      y1 = aux_y;
-      return false;
+      mia1 = true;
+      return 1;
     }
     ori_mov = orientacion_de_movimiento(oi);
     ori_radar = orientacion_respecto_radar( xr, yr, x1, y1);
-    return true;
+    return 2;
   } else if (indice == 2) {
+    if (!en_rango(xr, yr, x2, y2, r)) mia2 = true;
+    if (mia2) return 0;
     cin >> oi >> ei;
-    float aux_x = x2;
-    float aux_y = y2;
+    aux_x = x2;
+    aux_y = y2;
     mover_entidad(oi, ei, x2, y2);
     if (!en_rango(xr, yr, x2, y2, r)) {
-      x2 = aux_x;
-      y2 = aux_y;
-      return false;
+      mia2 = true;
+      return 1;
     }
     ori_mov = orientacion_de_movimiento(oi);
     ori_radar = orientacion_respecto_radar( xr, yr, x2, y2);
-    return true;
+    return 2;
   } else if (indice == 3) {
+    if (!en_rango(xr, yr, x2, y2, r)) mia3 = true;
+    if (mia3) return 0;
     cin >> oi >> ei;
-    float aux_x = x3;
-    float aux_y = y3;
+    aux_x = x3;
+    aux_y = y3;
     mover_entidad(oi, ei, x3, y3);
     if (!en_rango(xr, yr, x3, y3, r)) {
-      x3 = aux_x;
-      y3 = aux_y;
-      return false;
+      mia3 = true;
+      return 1;
     }
     ori_mov = orientacion_de_movimiento(oi);
     ori_radar = orientacion_respecto_radar( xr, yr, x3, y3);
-    return true;
+    return 2;
   } else {
+    if (!en_rango(xr, yr, x2, y2, r)) mia4 = true;
+    if (mia4) return 0;
     cin >> oi >> ei;
-    float aux_x = x4;
-    float aux_y = y4;
+    aux_x = x4;
+    aux_y = y4;
     mover_entidad(oi, ei, x4, y4);
     if (!en_rango(xr, yr, x4, y4, r)) {
-      x4 = aux_x;
-      y4 = aux_y;
-      return false;
+      mia4 = true;
+      return 1;
     }
     ori_mov = orientacion_de_movimiento(oi);
     ori_radar = orientacion_respecto_radar( xr, yr, x4, y4);
-    return true;
+    return 2;
   }
 }
 
-string trackeo_turnos(int ent_actual, float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int oi, float ei, int turn, string &reporte, int ite, string ori_mov, string ori_radar, float xr, float yr, int r, int ent) {
+string trackeo_turnos(int ent_actual, float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int oi, float ei, int turn, string &reporte, int ite, string ori_mov, string ori_radar, float xr, float yr, int r, int ent, bool mia1, bool mia2, bool mia3, bool mia4, float &aux_x, float &aux_y) {
   if (ite > turn) return reporte;
-  if (ent_actual > ent) ent_actual = 1;
-  sim_turn(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, ori_mov, ori_radar, xr, yr, r);
+  if (mia1 && mia2 && mia3 && mia4) return "Profundidades limpias\n";
+  if (ent_actual > ent) {
+    ent_actual = 1;
+    ite++;
+  }
+  if (sim_turn(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, ori_mov, ori_radar, xr, yr, r, mia1, mia2, mia3, mia4, aux_x, aux_y) == 1) {
+    ostringstream ss;
+    ss << "Entidad " << ent_actual << " MiA, ultima posicion " << aux_x << "," << aux_y << " en el turno " << ite << endl; 
+    reporte += ss.str();
+  } else if (sim_turn(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, ori_mov, ori_radar, xr, yr, r, mia1, mia2, mia3, mia4, aux_x, aux_y) == 2) {
 
-  ostringstream ss;
-  ss << "Entidad " << ent_actual << ", " << ei << " unidades orientacion " << ori_mov << ", " << ori_radar << " del radar" << endl;
-  reporte += ss.str();
-
-  trackeo_turnos(ent_actual + 1, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, reporte, ite + 1, ori_mov, ori_radar, xr, yr, r, ent);
+    ostringstream ss;
+    ss << "Entidad " << ent_actual << ", " << ei << " unidades orientacion " << ori_mov << ", " << ori_radar << " del radar" << endl;
+    reporte += ss.str();
+  }
+  return trackeo_turnos(ent_actual + 1, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, reporte, ite, ori_mov, ori_radar, xr, yr, r, ent, mia1, mia2, mia3, mia4, aux_x, aux_y);
 }
 
+void ejec() {
+  float xr = 0;
+  float yr = 0;
+  int ent = 0;
+  int turn = 1;
+  int r = 0;
+  int ent_actual = 1;
+  float x1 = 0;
+  float y1 = 0;
+  float x2 = 0;
+  float y2 = 0;
+  float x3 = 0;
+  float y3 = 0;
+  float x4 = 0;
+  float y4 = 0;
+  int oi = 0;
+  float ei = 0;
+  string reporte = "";
+  int ite = 1;
+  string ori_mov = "";
+  string ori_radar = "";
+  bool mia1 = false;
+  bool mia2 = false;
+  bool mia3 = false;
+  bool mia4 = false;
+  float aux_x = 0;
+  float aux_y = 0;
+  capturar_esenciales(xr, yr, ent, turn, r);
+  trackeo_turnos(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, reporte, ite, ori_mov, ori_radar, xr, yr, r, ent, mia1, mia2, mia3, mia4, aux_x, aux_y);
+  cout << reporte << endl;
+  return;
+}
