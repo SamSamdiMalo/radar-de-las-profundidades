@@ -26,7 +26,7 @@ void reiniciar_valores_de_entidad(float &xe, float &ye, int &oi, float &ei) {
 }
 
 bool en_rango(float xr, float yr, float xe, float ye, int r) {
-  if (pow((xe + xr),2) - pow((ye + yr),2)  <= pow(r, 2)) {
+  if (pow((xe - xr),2) + pow((ye - yr),2)  <= pow(r, 2)) {
     return true;
   } else {
     return false;
@@ -145,7 +145,7 @@ int radar(float xr, float yr, int ent, int turn, int r, int count) {
   if (en_rango(xr, yr, xe, ye, r)) {
     float aux_x = xe;
     float aux_y = ye;
-    int Di = mover_entidad(oi, ei, turn, xe, ye);
+    float Di = mover_entidad(oi, ei, turn, xe, ye);
     if (en_rango(xr, yr, xe, ye, r)){
       string Pi = orientacion_respecto_radar(xr, yr, xe, ye);
       cout << "Entidad " << count << ", " << Di << " unidades orientacion " << orientacion_de_movimiento(oi) << ", " << Pi << " del radar.";

@@ -1,4 +1,4 @@
-# include "foons.hpp"
+# include "foons.cpp"
 
 int main() {
     ejec();
