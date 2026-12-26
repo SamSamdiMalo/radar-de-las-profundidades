@@ -92,10 +92,8 @@ string orientacion_respecto_radar(float xr, float yr, float xe, float ye) {
     return "noroeste";
   } else if (dx > 0 && dy < 0){
     return "sureste";
-  } else if (dx < 0 && dy < 0){
-    return "suroeste";
   } else {
-    return "superpuesto";
+    return "suroeste";
   }
 }
 
@@ -131,9 +129,9 @@ string orientacion_de_movimiento(int oi){
 
 int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int &oi, float &ei, int turn, string &ori_mov, string &ori_radar, float xr, float yr, int r, bool &mia1, bool &mia2, bool &mia3, bool &mia4, float &aux_x, float &aux_y, int &fuera) {
   if (indice == 1) {
-    if (!en_rango(xr, yr, x1, y1, r)) {mia1 = true; fuera++;}
     cin >> oi >> ei;
     if (mia1) return 0;
+    if (!en_rango(xr, yr, x1, y1, r)) {mia1 = true; fuera++;}
     aux_x = x1;
     aux_y = y1;
     mover_entidad(oi, ei, x1, y1);
@@ -145,9 +143,9 @@ int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3,
     ori_radar = orientacion_respecto_radar( xr, yr, x1, y1);
     return 2;
   } else if (indice == 2) {
-    if (!en_rango(xr, yr, x2, y2, r)) {mia2 = true; fuera++;}
     cin >> oi >> ei;
     if (mia2) return 0;
+    if (!en_rango(xr, yr, x2, y2, r)) {mia2 = true; fuera++;}
     aux_x = x2;
     aux_y = y2;
     mover_entidad(oi, ei, x2, y2);
@@ -159,9 +157,9 @@ int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3,
     ori_radar = orientacion_respecto_radar( xr, yr, x2, y2);
     return 2;
   } else if (indice == 3) {
-    if (!en_rango(xr, yr, x3, y3, r)) {mia3 = true; fuera++;}
     cin >> oi >> ei;
     if (mia3) return 0;
+    if (!en_rango(xr, yr, x3, y3, r)) {mia3 = true; fuera++;}
     aux_x = x3;
     aux_y = y3;
     mover_entidad(oi, ei, x3, y3);
@@ -173,9 +171,9 @@ int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3,
     ori_radar = orientacion_respecto_radar( xr, yr, x3, y3);
     return 2;
   } else {
-    if (!en_rango(xr, yr, x4, y4, r)) {mia4 = true; fuera++;}
     cin >> oi >> ei;
     if (mia4) return 0;
+    if (!en_rango(xr, yr, x4, y4, r)) {mia4 = true; fuera++;}
     aux_x = x4;
     aux_y = y4;
     mover_entidad(oi, ei, x4, y4);
@@ -189,7 +187,7 @@ int sim_turn(int indice , float &x1, float &y1, float &x2, float &y2, float &x3,
   }
 }
 
-string trackeo_turnos(int ent_actual, float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int oi, float ei, int turn, string &reporte, int ite, string ori_mov, string ori_radar, float xr, float yr, int r, int ent, bool mia1, bool mia2, bool mia3, bool mia4, float &aux_x, float &aux_y, int &fuera) {
+string trackeo_turnos(int ent_actual, float &x1, float &y1, float &x2, float &y2, float &x3, float &y3, float &x4, float &y4, int oi, float ei, int turn, string &reporte, int ite, string ori_mov, string ori_radar, float xr, float yr, int r, int ent, bool &mia1, bool &mia2, bool &mia3, bool &mia4, float &aux_x, float &aux_y, int &fuera) {
   if (ent_actual > ent) {
     ent_actual = 1;
     ite++;
