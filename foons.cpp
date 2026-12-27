@@ -33,7 +33,7 @@ void leer_entidades(int ent_actual, int ent_total, double &x1, double &y1, doubl
 }
 
 void mover_entidad(int oi, double ei, double &xe, double &ye) {
-  double mov =  ei / sqrt(2);
+  double mov = round(ei / sqrt(2));
   switch (oi) {
     case 1:
       ye = ei + ye;
@@ -150,14 +150,14 @@ int sim_turn(int indice , double &x1, double &y1, double &x2, double &y2, double
   } else if (indice == 2) {
     cin >> oi >> ei;
     bool estaba_dentro = en_rango(xr, yr, x2, y2, r);
-    if (mia1) return 0;
+    if (mia2) return 0;
     aux_x = x2;
     aux_y = y2;
     mover_entidad(oi, ei,x2, y2);
     bool sigue_dentro = en_rango(xr, yr, x2, y2, r);
 
     if (estaba_dentro && !sigue_dentro) {
-      mia1 = true;
+      mia2 = true;
       return 1;
     }
     if (!sigue_dentro) {
@@ -169,14 +169,14 @@ int sim_turn(int indice , double &x1, double &y1, double &x2, double &y2, double
   } else if (indice == 3) {
     cin >> oi >> ei;
     bool estaba_dentro = en_rango(xr, yr, x3, y3, r);
-    if (mia1) return 0;
+    if (mia3) return 0;
     aux_x = x3;
     aux_y = y3;
     mover_entidad(oi, ei,x3, y3);
     bool sigue_dentro = en_rango(xr, yr, x3, y3, r);
 
     if (estaba_dentro && !sigue_dentro) {
-      mia1 = true;
+      mia3 = true;
       return 1;
     }
     if (!sigue_dentro) {
@@ -188,14 +188,14 @@ int sim_turn(int indice , double &x1, double &y1, double &x2, double &y2, double
   } else {
     cin >> oi >> ei;
     bool estaba_dentro = en_rango(xr, yr, x4, y4, r);
-    if (mia1) return 0;
+    if (mia4) return 0;
     aux_x = x4;
     aux_y = y4;
     mover_entidad(oi, ei,x4, y4);
     bool sigue_dentro = en_rango(xr, yr, x4, y4, r);
 
     if (estaba_dentro && !sigue_dentro) {
-      mia1 = true;
+      mia4 = true;
       return 1;
     }
     if (!sigue_dentro) {
@@ -207,15 +207,20 @@ int sim_turn(int indice , double &x1, double &y1, double &x2, double &y2, double
   }
 }
 
-string trackeo_turnos(int ent_actual, double &x1, double &y1, double &x2, double &y2, double &x3, double &y3, double &x4, double &y4, int oi, double ei, int turn, string &reporte, int ite, string ori_mov, string ori_radar, double xr, double yr, int r, int ent, bool &mia1, bool &mia2, bool &mia3, bool &mia4, double &aux_x, double &aux_y) {
+string trackeo_turnos(int ent_actual, double &x1, double &y1, double &x2, double &y2, double &x3, double &y3, double &x4, double &y4, int oi, double ei, int turn, string &reporte, int &ite, string &ori_mov, string &ori_radar, double xr, double yr, int r, int ent, bool &mia1, bool &mia2, bool &mia3, bool &mia4, double &aux_x, double &aux_y) {
+  if (ent_actual > ent) {
+    ent_actual = 1;
+    ite++;
+  }
   if (ite > turn) {
     if (reporte == "") return "Profundidades limpias\n";
     return reporte;
   }
   int estado = sim_turn(ent_actual, x1, y1, x2, y2, x3, y3, x4, y4, oi, ei, turn, ori_mov, ori_radar, xr, yr, r, mia1, mia2, mia3, mia4, aux_x, aux_y);
   if (estado == 1) {
+    int turno_reporte = (ite > 1) ? ite -1 : 1;
     ostringstream ss;
-    ss << "Entidad " << ent_actual << " MiA, ultima posicion " << aux_x << "," << aux_y << " en el turno " << ite << endl; 
+    ss << "Entidad " << ent_actual << " MiA, ultima posicion " << aux_x << "," << aux_y << " en el turno " << turno_reporte << endl; 
     reporte += ss.str();
   } else if (estado == 2) {
 
